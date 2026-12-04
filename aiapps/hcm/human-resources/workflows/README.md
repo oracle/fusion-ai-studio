@@ -538,4 +538,24 @@ Skill-search dependencies are provided by the existing `Team Skill Search` and `
 | **Exposed to Agentic Apps** | Yes |
 | **Input Parameters** | No Input Parameters|
 
+#### Workflow : Fusion Redwood Personalizations Workflow
+
+| Workflow Name | Fusion Redwood Personalizations Workflow |
+|---------------|---------------|
+| **Code** | XX_FUSION_REDWOOD_PERSONALIZATIONS |
+| **Description** | Inspects published Fusion Redwood personalizations for the selected HCM or SCM extension. Displays module-level Business Rule and Page Property counts, associates rules with consuming pages using explicit layout references, and provides configuration drilldowns and source-grounded answers. Uses the Published Personalization Resources and Rule Page Resources business objects. |
+| **Exposed to Agentic Apps** | Yes |
+| **Input Parameters** | No declared workflow input parameters. Uses the app message hint, panel context and action payload to identify the requested stage, HCM or SCM extension, and selected module, page, rule or property. Query requests use the user message and available conversation context. |
+| **Output Parameters** | This workflow supports `InitDisplay`, `Query`, `InvokeAction` and `Summary`.<br><br>`InitDisplay` - Displays the selected pillar's module table with Business Rule and Page Property counts and module drill-down actions. Prepared card widgets handle summary, empty and unavailable-data views.<br><br>`Query` - Answers questions using published configuration evidence and presents relevant tables, counts, rule conditions and property values.<br><br>`InvokeAction` - Opens module details, page details, page properties, rule details or property details using the selected record's prepared action payload.<br><br>`Summary` - Returns the selected pillar's prepared personalization summary sentence. Incomplete evidence, unavailable sources and missing extensions are reported explicitly. Page associations use explicit mapping evidence; expressions are displayed as recorded rather than evaluated. |
+
+#### Workflow : Redwood Personalizations Summary and Query Workflow
+
+| Workflow Name | Redwood Personalizations Summary and Query Workflow |
+|---------------|---------------|
+| **Code** | XX_FUSION_REDWOOD_PERSONALIZATIONS_SUMMARY_QUERY |
+| **Description** | Summarizes published personalization counts by HCM and SCM pillar and routes Ask Oracle personalization questions to the Fusion Redwood Personalizations Workflow. Uses Published Personalization Resources for count reads and preserves missing-extension and incomplete-data results. |
+| **Exposed to Agentic Apps** | Yes |
+| **Input Parameters** | No declared workflow input parameters. Uses the app message hint to select Summary or Query processing. Query processing uses the user question, available conversation context and discovered module catalogue to resolve the pillar and module scope. |
+| **Output Parameters** | This workflow supports `Summary` and `Query`.<br><br>`Summary` - Returns one prepared sentence per pillar with published personalization counts or an explicit no-data reason.<br><br>`Query` - Classifies the question and validates its routing scope. Delegates supported, resolved personalization questions to the Fusion Redwood Personalizations Workflow and returns the child response, including tables and drill-down selectors. Requests with unresolved scope receive clarification; unsupported requests and failed child calls receive an appropriate response. |
+
 <!-- END GENERATED WORKFLOWS -->

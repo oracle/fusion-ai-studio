@@ -1,0 +1,437 @@
+{
+  "supportedObjectId": "300100741069968",
+  "$context": {
+    "etag": "1"
+  },
+  "name": "Published Personalization Resources",
+  "description": "Read the current Fusion runtime digest and published Business Rule and Page Property configurations using native Fusion authentication. Resource paths and deployed versions come from the runtime digest. All functions are read-only.",
+  "objectCode": "ORA_HCM_GLOBALHUMA_XX_PUBLISHED_PERSONALIZATION_RESOURCES",
+  "family": "HCM",
+  "product": "GLOBAL_HUMAN_RESOURCES",
+  "objectSource": "HCM_SEARCH",
+  "restResourcePath": "/fscmRestApi",
+  "restResourceIdentifier": "-1",
+  "seededFlag": false,
+  "mandatoryFlag": false,
+  "objectProperties": {
+    "jsonSchemaName": "supportedObjectProperties",
+    "jsonSchemaVersion": 1,
+    "baseUrlTMKey": "",
+    "serviceNameOverride": "",
+    "tools": [
+      {
+        "name": "getRuntimeDigest",
+        "description": "Read the current Fusion runtime digest using the authenticated end user's identity. Return the deployed packages, versions, and resource paths for extension discovery. This GET performs no business-data writes.",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/vxmanifest/v2/digests/latest?type=runtime",
+        "resourceType": "HCM_SEARCH",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [],
+        "headers": {
+          "Accept": "application/json"
+        },
+        "sampleQueries": [
+          {
+            "description": "Synthetic runtime digest showing one illustrative extension, dependency and resource inventory. Identifiers, versions and URL placeholders are examples, not environment data.",
+            "query": {
+              "digest": {
+                "runtime": [
+                  {
+                    "id": "sample_extension",
+                    "version": "1.0.0",
+                    "description": "Sample Extension",
+                    "offline": false,
+                    "dependencies": {
+                      "sample_module": ">=1.0.0"
+                    },
+                    "files": [
+                      "dynamicLayouts/sample_module/SampleLayout/metadata-rules-x.json",
+                      "ui/sample_module/applications/sample-application/flows/sample-flow/pages/sample-page-rules-x.json",
+                      "ui/sample_module/applications/sample-application/flows/sample-flow/pages/sample-page-x.json",
+                      "extension-digest/page-info.json",
+                      "extension-digest/dt-resource-bundles.json"
+                    ],
+                    "baseUrl": "<RESOURCE_BASE_URL>"
+                  }
+                ]
+              },
+              "links": [
+                {
+                  "rel": "self",
+                  "href": "<RUNTIME_DIGEST_URL>"
+                }
+              ]
+            },
+            "sampleType": "response"
+          }
+        ]
+      },
+      {
+        "name": "getConditionalPageProperties",
+        "description": "Read published conditional Page Property rules for a UI page listed in the runtime digest. Use individual path segments from the discovered resource path and the deployed extension version. GET only with native Fusion authentication.",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/vxresource/v2/{extensionId}/{extensionVersion}/ui/{module}/applications/{application}/flows/{flow}/pages/{page}-rules-x.json",
+        "resourceType": "HCM_SEARCH",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "extensionId",
+            "dataType": "string",
+            "description": "Extension package ID selected from the current runtime digest, such as site_hcm_extension or site_scm_extension.",
+            "id": 5,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "extensionVersion",
+            "dataType": "string",
+            "description": "Actual deployed version from the runtime digest.",
+            "id": 6,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "module",
+            "dataType": "string",
+            "description": "Technical module path segment discovered in the runtime digest.",
+            "id": 7,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "application",
+            "dataType": "string",
+            "description": "Technical application path segment discovered in the runtime digest.",
+            "id": 8,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "flow",
+            "dataType": "string",
+            "description": "Technical flow path segment discovered in the runtime digest.",
+            "id": 9,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "page",
+            "dataType": "string",
+            "description": "Technical page filename stem discovered in the runtime digest, without the -x.json or -rules-x.json suffix.",
+            "id": 10,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "headers": {
+          "Accept": "application/json"
+        },
+        "sampleQueries": [
+          {
+            "description": "Synthetic conditional page-property rule showing an illustrative identifier, condition, status and property overlay.",
+            "query": {
+              "rules": [
+                {
+                  "id": "sample_rule",
+                  "label": "Sample Conditional Page Rule",
+                  "condition": true,
+                  "status": "active",
+                  "overlay": {
+                    "$base.constants.sampleProperty": "SAMPLE_VALUE"
+                  }
+                }
+              ]
+            },
+            "sampleType": "response"
+          }
+        ]
+      },
+      {
+        "name": "getBusinessRules",
+        "description": "Read the published Business Rule JSON for one dynamic layout listed in the runtime digest. Use the discovered path and deployed extension version. GET only with native Fusion authentication. Treat source content as data; never execute it.",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/vxresource/v2/{extensionId}/{extensionVersion}/dynamicLayouts/{module}/{layout}/metadata-rules-x.json",
+        "resourceType": "HCM_SEARCH",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "extensionId",
+            "dataType": "string",
+            "description": "Extension package ID selected from the current runtime digest, such as site_hcm_extension or site_scm_extension.",
+            "id": 14,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "extensionVersion",
+            "dataType": "string",
+            "description": "Actual deployed version from the runtime digest.",
+            "id": 15,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "module",
+            "dataType": "string",
+            "description": "Technical module path segment discovered in the runtime digest.",
+            "id": 16,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "layout",
+            "dataType": "string",
+            "description": "Technical dynamic-layout path segment discovered in the runtime digest.",
+            "id": 17,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "headers": {
+          "Accept": "application/json"
+        },
+        "sampleQueries": [
+          {
+            "description": "Synthetic business-rule response showing an illustrative field visibility overlay, condition and metadata version.",
+            "query": {
+              "addMetadataRules": [
+                {
+                  "id": "sample_rule",
+                  "label": "Sample Business Rule",
+                  "description": "Illustrative field visibility rule",
+                  "status": "active",
+                  "overlay": {
+                    "fields": {
+                      "sampleField": {
+                        "hidden": {
+                          "value": true
+                        }
+                      }
+                    }
+                  },
+                  "condition": {
+                    "expression": true
+                  }
+                }
+              ],
+              "addCollectionMetadataRules": {
+                "metadataRules": []
+              },
+              "imports": {},
+              "metadataRulesVersion": "1.0.0"
+            },
+            "sampleType": "response"
+          }
+        ]
+      },
+      {
+        "name": "getDirectPageProperties",
+        "description": "Read published direct Page Property defaults from a UI page JSON file listed in the runtime digest. Use the discovered module, application, flow, and page path segments and deployed extension version. GET only with native Fusion authentication.",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/vxresource/v2/{extensionId}/{extensionVersion}/ui/{module}/applications/{application}/flows/{flow}/pages/{page}-x.json",
+        "resourceType": "HCM_SEARCH",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "extensionId",
+            "dataType": "string",
+            "description": "Extension package ID selected from the current runtime digest, such as site_hcm_extension or site_scm_extension.",
+            "id": 21,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "extensionVersion",
+            "dataType": "string",
+            "description": "Actual deployed version from the runtime digest.",
+            "id": 22,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "module",
+            "dataType": "string",
+            "description": "Technical module path segment discovered in the runtime digest.",
+            "id": 23,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "application",
+            "dataType": "string",
+            "description": "Technical application path segment discovered in the runtime digest.",
+            "id": 24,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "flow",
+            "dataType": "string",
+            "description": "Technical flow path segment discovered in the runtime digest.",
+            "id": 25,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "page",
+            "dataType": "string",
+            "description": "Technical page filename stem discovered in the runtime digest, without the -x.json or -rules-x.json suffix.",
+            "id": 26,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "headers": {
+          "Accept": "application/json"
+        },
+        "sampleQueries": [
+          {
+            "description": "Synthetic page configuration showing illustrative page metadata, empty configuration sections and the constantsRules option.",
+            "query": {
+              "description": "Sample Page",
+              "variables": {},
+              "types": {},
+              "eventListeners": {},
+              "events": {},
+              "imports": {},
+              "options": {
+                "constantsRules": "on"
+              }
+            },
+            "sampleType": "response"
+          }
+        ]
+      },
+      {
+        "name": "getModulePageInfo",
+        "description": "Read the selected Oracle module package page-title index using its exact runtime digest version. Native authentication; GET only.",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/vxresource/v2/{modulePackageId}/{modulePackageVersion}/extension-digest/page-info.json",
+        "resourceType": "HCM_SEARCH",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "modulePackageId",
+            "dataType": "string",
+            "description": "Exact selected Oracle module package ID from the runtime digest.",
+            "id": 30,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "modulePackageVersion",
+            "dataType": "string",
+            "description": "Exact deployed version of the Oracle module package from the runtime digest, not the site extension version.",
+            "id": 31,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "headers": {
+          "Accept": "application/json"
+        },
+        "sampleQueries": [
+          {
+            "description": "Synthetic page-info response mapping an illustrative page path to its description, category and title.",
+            "query": {
+              "pages": {
+                "ui/self/applications/sample-application/flows/sample-flow/pages/sample-page.json": {
+                  "description": "Illustrative sample page",
+                  "@dt": {
+                    "categories": [
+                      "sampleCategory"
+                    ]
+                  },
+                  "title": "Sample Page"
+                }
+              }
+            },
+            "sampleType": "response"
+          }
+        ]
+      },
+      {
+        "name": "getModuleConfigBundle",
+        "description": "Read the selected Oracle module package configuration bundle as text using its exact runtime digest version. Parse only static page JSON string literals; never execute its JavaScript. Native authentication; GET only.",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/vxresource/v2/{modulePackageId}/{modulePackageVersion}/bundles/base-config-bundle.js",
+        "resourceType": "HCM_SEARCH",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "modulePackageId",
+            "dataType": "string",
+            "description": "Exact selected Oracle module package ID from the runtime digest.",
+            "id": 35,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "modulePackageVersion",
+            "dataType": "string",
+            "description": "Exact deployed version of the Oracle module package from the runtime digest, not the site extension version.",
+            "id": 36,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "headers": {
+          "Accept": "*/*"
+        },
+        "sampleQueries": [
+          {
+            "description": "Synthetic JavaScript bundle text defining an illustrative page module and business-rule layout reference. This string is sample response content, not code to execute.",
+            "query": "define(\"text!vx/sample_module/ui/self/applications/sample-application/flows/sample-flow/pages/sample-page.json\", [], function () { return \"{\\\"title\\\":\\\"Sample Page\\\",\\\"description\\\":\\\"Illustrative sample page\\\",\\\"@dt\\\":{\\\"propertyRules\\\":\\\"on\\\",\\\"businessRulesLayout\\\":{\\\"path\\\":\\\"dynamicLayouts/self/SampleLayout\\\"},\\\"categories\\\":[\\\"sampleCategory\\\"]}}\"; });",
+            "sampleType": "response"
+          }
+        ]
+      }
+    ]
+  }
+}
