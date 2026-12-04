@@ -1,0 +1,139 @@
+{
+  "supportedObjectId": "300100741081671",
+  "$context": {
+    "etag": "1"
+  },
+  "name": "Rule Page Resources",
+  "description": "Read module resource indexes and declared configuration bundles to identify pages and their explicit Business Rule layout references. Provides source evidence for page-to-rule associations using native Fusion authentication. All functions are read-only.",
+  "objectCode": "ORA_HCM_GLOBALHUMA_XX_RULE_PAGE_RESOURCES",
+  "family": "HCM",
+  "product": "GLOBAL_HUMAN_RESOURCES",
+  "objectSource": "HCM_SEARCH",
+  "restResourcePath": "/fscmRestApi",
+  "restResourceIdentifier": "-1",
+  "seededFlag": false,
+  "mandatoryFlag": false,
+  "objectProperties": {
+    "jsonSchemaName": "supportedObjectProperties",
+    "jsonSchemaVersion": 1,
+    "baseUrlTMKey": "",
+    "serviceNameOverride": "",
+    "tools": [
+      {
+        "name": "getModuleBundleIndex",
+        "description": "Read version-pinned JSON resource-to-bundle index",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/vxresource/v2/{modulePackageId}/{modulePackageVersion}/extension-digest/dt-resource-bundles.json",
+        "resourceType": "HCM_SEARCH",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "modulePackageId",
+            "dataType": "string",
+            "description": "Exact module package ID from fresh runtime digest",
+            "id": 2,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "modulePackageVersion",
+            "dataType": "string",
+            "description": "Version pinned to the fresh module package",
+            "id": 3,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "sampleQueries": [
+          {
+            "description": "Synthetic resource bundle index showing an illustrative module, layout and resource mappings. The timestamp is a placeholder.",
+            "query": {
+              "bundles": {
+                "vx/sample_module/bundles/sample-config-bundle": {
+                  "@d": {
+                    "dynamicLayouts/self": {
+                      "@d": {
+                        "SampleLayout": {
+                          "@f": {
+                            "context.json": {
+                              "@m": "text!vx/sample_module/dynamicLayouts/self/SampleLayout/context.json"
+                            },
+                            "layout.json": {
+                              "@e": true,
+                              "@m": "text!vx/sample_module/dynamicLayouts/self/SampleLayout/layout.json"
+                            },
+                            "metadata-rules.json": {
+                              "@m": "text!vx/sample_module/dynamicLayouts/self/SampleLayout/metadata-rules.json"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "time": "<BUILD_TIMESTAMP>"
+            },
+            "sampleType": "response"
+          }
+        ]
+      },
+      {
+        "name": "getNamedModuleConfigBundle",
+        "description": "Read one fresh-digest/index-validated module bundle as text",
+        "operationType": "GET",
+        "resourcePath": "/fscmRestApi/vxresource/v2/{modulePackageId}/{modulePackageVersion}/bundles/{bundleFile}",
+        "resourceType": "HCM_SEARCH",
+        "useNativeAuthentication": true,
+        "type": "BUS_OBJECT",
+        "parameterDefinitions": [
+          {
+            "name": "modulePackageId",
+            "dataType": "string",
+            "description": "Exact module package ID from fresh runtime digest",
+            "id": 6,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "modulePackageVersion",
+            "dataType": "string",
+            "description": "Version pinned to the fresh module package",
+            "id": 7,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          },
+          {
+            "name": "bundleFile",
+            "dataType": "string",
+            "description": "Safe bundle filename validated against fresh digest and resource index",
+            "id": 8,
+            "isToken": true,
+            "location": "path",
+            "source": "placeholder",
+            "defaultValue": ""
+          }
+        ],
+        "headers": {
+          "Accept": "*/*"
+        },
+        "sampleQueries": [
+          {
+            "description": "Synthetic JavaScript bundle text defining illustrative context, layout and metadata-rule resources. This string is sample response content, not code to execute.",
+            "query": "\"use strict\"; define(\"text!vx/sample_module/dynamicLayouts/self/SampleLayout/context.json\", [], function () { return \"{\\\"objectContext\\\":{}}\"; }); define(\"text!vx/sample_module/dynamicLayouts/self/SampleLayout/layout.json\", [], function () { return \"{\\\"description\\\":\\\"Sample Layout\\\",\\\"layouts\\\":{}}\"; }); define(\"text!vx/sample_module/dynamicLayouts/self/SampleLayout/metadata-rules.json\", [], function () { return \"{\\\"metadataRules\\\":[]}\"; });",
+            "sampleType": "response"
+          }
+        ]
+      }
+    ]
+  }
+}

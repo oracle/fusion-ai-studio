@@ -9,6 +9,7 @@ For a detailed list of changes, see [Change Log Details](#change-log-details)
 
 | **Date**| **Operation** | **File/folder** | **Description**|
 |--------------|---------------|---------------|---------------|
+| 2026-12-04| Added |`aiapps/hcm/human-resources` | Added the Fusion Redwood Personalizations Workspace agentic app, workflows and business objects for exploring published HCM and SCM personalizations.|
 | 2026-11-25| Updated |`aiapps/hcm/human-resources` | Updated Workforce Strategy and Planning Workspace agentic app functionality to support updating signals status|
 | 2026-11-25| Added |`aiapps/hcm/compensation` | Added new workflows and business objects for individual compensation and stock awards in the Compensation area.|
 | 2026-11-25| Updated |`aiapps/scm/cost-management` | Updated workflows in cost management area|
@@ -150,6 +151,17 @@ ATLAS integrates with local development and CI/CD workflows, allowing tests to r
 You can find the online documentation for Oracle Fusion AI Agent Studio at [official documentation](https://docs.oracle.com/en/cloud/saas/fusion-ai/) and information about the project at [Oracle Fusion AI](https://www.oracle.com/in/applications/fusion-ai/).
 
 ### Change Log Details
+
+##### 4th December 2026
+-----
+
+Added new business objects, workflows and the Fusion Redwood Personalizations Workspace agentic app in folder `aiapps/hcm/human-resources` to explore published HCM and SCM personalizations. This app provides HCM and SCM panels to explore published personalizations, including module-level Business Rule and Page Property counts, detailed views of pages, rules and properties.
+
+- Agentic Application: Fusion Redwood Personalizations Workspace
+- Workflows: Fusion Redwood Personalizations Workflow, Redwood Personalizations Summary and Query Workflow
+- Business Objects: Published Personalization Resources, Rule Page Resources
+
+
 
 ##### 25th November 2026
 -----

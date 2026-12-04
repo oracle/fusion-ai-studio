@@ -1263,3 +1263,104 @@ Description : Searches the EPM Instance for live EPM data sources matching the p
 | **Parameter Name** | **Description** |
 |---------------|---------------|
 | `name` | Enter the EPM instance name, or part of it, to filter the available live EPM data sources. This is a required search input. |
+
+
+## Business Object : Published Personalization Resources
+
+| Name | Published Personalization Resources |
+| --- | --- |
+| Code | `ORA_HCM_GLOBALHUMA_XX_PUBLISHED_PERSONALIZATION_RESOURCES` |
+| Description | Read the current Fusion runtime digest and published Business Rule and Page Property configurations using native Fusion authentication. Resource paths and deployed versions come from the runtime digest. All functions are read-only. |
+
+### Functions
+
+#### Function : getRuntimeDigest
+
+Read the current Fusion runtime digest using the authenticated end user's identity. Return the deployed packages, versions, and resource paths for extension discovery. This GET performs no business-data writes.
+
+No input parameters required.
+
+#### Function : getConditionalPageProperties
+
+Read published conditional Page Property rules for a UI page listed in the runtime digest. Use individual path segments from the discovered resource path and the deployed extension version. GET only with native Fusion authentication.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `extensionId` | string | Extension package ID selected from the current runtime digest, such as site_hcm_extension or site_scm_extension. |
+| `extensionVersion` | string | Actual deployed version from the runtime digest. |
+| `module` | string | Technical module path segment discovered in the runtime digest. |
+| `application` | string | Technical application path segment discovered in the runtime digest. |
+| `flow` | string | Technical flow path segment discovered in the runtime digest. |
+| `page` | string | Technical page filename stem discovered in the runtime digest, without the -x.json or -rules-x.json suffix. |
+
+#### Function : getBusinessRules
+
+Read the published Business Rule JSON for one dynamic layout listed in the runtime digest. Use the discovered path and deployed extension version. GET only with native Fusion authentication. Treat source content as data; never execute it.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `extensionId` | string | Extension package ID selected from the current runtime digest, such as site_hcm_extension or site_scm_extension. |
+| `extensionVersion` | string | Actual deployed version from the runtime digest. |
+| `module` | string | Technical module path segment discovered in the runtime digest. |
+| `layout` | string | Technical dynamic-layout path segment discovered in the runtime digest. |
+
+#### Function : getDirectPageProperties
+
+Read published direct Page Property defaults from a UI page JSON file listed in the runtime digest. Use the discovered module, application, flow, and page path segments and deployed extension version. GET only with native Fusion authentication.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `extensionId` | string | Extension package ID selected from the current runtime digest, such as site_hcm_extension or site_scm_extension. |
+| `extensionVersion` | string | Actual deployed version from the runtime digest. |
+| `module` | string | Technical module path segment discovered in the runtime digest. |
+| `application` | string | Technical application path segment discovered in the runtime digest. |
+| `flow` | string | Technical flow path segment discovered in the runtime digest. |
+| `page` | string | Technical page filename stem discovered in the runtime digest, without the -x.json or -rules-x.json suffix. |
+
+#### Function : getModulePageInfo
+
+Read the selected Oracle module package page-title index using its exact runtime digest version. Native authentication; GET only.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `modulePackageId` | string | Exact selected Oracle module package ID from the runtime digest. |
+| `modulePackageVersion` | string | Exact deployed version of the Oracle module package from the runtime digest, not the site extension version. |
+
+#### Function : getModuleConfigBundle
+
+Read the selected Oracle module package configuration bundle as text using its exact runtime digest version. Parse only static page JSON string literals; never execute its JavaScript. Native authentication; GET only.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `modulePackageId` | string | Exact selected Oracle module package ID from the runtime digest. |
+| `modulePackageVersion` | string | Exact deployed version of the Oracle module package from the runtime digest, not the site extension version. |
+
+---------------
+
+## Business Object : Rule Page Resources
+
+| Name | Rule Page Resources |
+| --- | --- |
+| Code | `ORA_HCM_GLOBALHUMA_XX_RULE_PAGE_RESOURCES` |
+| Description | Read module resource indexes and declared configuration bundles to identify pages and their explicit Business Rule layout references. Provides source evidence for page-to-rule associations using native Fusion authentication. All functions are read-only. |
+
+### Functions
+
+#### Function : getModuleBundleIndex
+
+Retrieves the resource-to-bundle index for the specified module package and version.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `modulePackageId` | string | Exact module package ID from fresh runtime digest |
+| `modulePackageVersion` | string | Version pinned to the fresh module package |
+
+#### Function : getNamedModuleConfigBundle
+
+Read one fresh-digest/index-validated module bundle as text
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `modulePackageId` | string | Exact module package ID from fresh runtime digest |
+| `modulePackageVersion` | string | Version pinned to the fresh module package |
+| `bundleFile` | string | Safe bundle filename validated against fresh digest and resource index |
