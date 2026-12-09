@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "siteUrl": "https://oracle.github.io/fusion-ai-studio/",
-  "sourceCommit": "8f0d7c1795e1f7ea2999188ef30f3b613861ad33",
-  "archiveSha256": "907fde521e4f3371ceaae948bbaceff53a4907ac08228af57b172332fcc0a7ff",
-  "workflowRunId": 45672051273,
-  "releaseTag": "aistudio-docs-8f0d7c1795e1-907fde521e4f",
+  "sourceCommit": "85864ed9ce4ac042a3bf2445d13ad3c3b57478cc",
+  "archiveSha256": "e7f8516c2875c531da504cbcdcf0ca0a29b4f91ca1b5db1fa0b2bf9c76f28f6e",
+  "workflowRunId": 48351995801,
+  "releaseTag": "aistudio-docs-85864ed9ce4a-e7f8516c2875",
   "workflowBlobSha": "30af726baac34412438910d167a9cd639672c4b7"
 }
